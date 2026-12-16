@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rieyfarrel– Landing Page</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0e11; --bg2:#141418; --line:#26262c; --text:#f4efe8; --muted:#a9a49c; --dim:#77736d; --accent:#9b9690;
+  --display:'Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e11;--bg2:#141418;--line:#26262c;--text:#f4efe8;--muted:#a9a49c;--dim:#77736d;--accent:#9b9690}}
+:root[data-theme="dark"]{--bg:#0e0e11;--bg2:#141418;--line:#26262c;--text:#f4efe8;--muted:#a9a49c;--dim:#77736d;--accent:#9b9690}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:.7rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.topbar{border-bottom:1px solid var(--line);text-align:center;padding:6px 0;color:var(--dim);font-size:.62rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.01em;text-transform:uppercase}
+.brand .logo{height:44px;width:auto;display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{font-family:var(--display);font-weight:500;font-size:.88rem;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--text)}
+.tools{display:flex;align-items:center;gap:18px}
+.icon-btn{background:none;border:0;color:var(--text);cursor:pointer;padding:6px;display:grid;place-items:center}
+.cart{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);padding:10px 14px;cursor:pointer;font-size:.62rem}
+.cart:hover{border-color:var(--dim);color:var(--text)}
+
+.hero{position:relative;min-height:620px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bgfx{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(14,14,17,.82) 38%,rgba(14,14,17,.5) 100%)}
+.hero-inner{position:relative;padding:96px 24px}
+.eyebrow{color:var(--muted);margin:0 0 22px}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.8rem,7vw,4.6rem);line-height:.98;margin:0 0 28px;max-width:11em}
+h1 span{color:var(--accent)}
+.lede{max-width:34em;color:var(--muted);font-size:1.05rem;margin:0 0 34px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;padding:16px 24px;border:1px solid var(--line);transition:background .15s,border-color .15s}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary:hover{background:#fff}
+.btn.ghost:hover{border-color:var(--muted);background:var(--bg2)}
+.pause{position:absolute;right:24px;bottom:24px;width:34px;height:34px;border-radius:50%;border:1px solid var(--dim);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.fact{padding:22px 24px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:.95rem;margin:0 0 2px}
+.fact p{margin:0;color:var(--dim);font-size:.6rem}
+
+.merch{padding:72px 0 96px}
+.merch h2{text-align:center}
+.merch .objective{max-width:40em;margin:0 auto 18px;text-align:center;color:var(--muted);font-size:1.05rem}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:2rem;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--bg2)}
+.card .ph{aspect-ratio:1/1;background:linear-gradient(135deg,#1b1b20,#101013);display:grid;place-items:center;color:var(--dim)}
+.card .info{padding:14px 16px;display:flex;justify-content:space-between;gap:12px}
+.card b{font-family:var(--display);font-weight:500;text-transform:uppercase}
+.card span{color:var(--muted);font-size:.9rem}
+
+nav a[aria-current]{color:var(--text);border-bottom:2px solid var(--text);padding-bottom:4px}
+.about{padding:88px 0 96px}
+.about h1{max-width:12em}
+.about .lede{max-width:40em}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:48px 0}
+.principle{padding:28px 24px;border-right:1px solid var(--line);background:var(--bg2)}
+.principle:last-child{border-right:0}
+.principle h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:1.15rem;margin:0 0 8px}
+.principle p{margin:0;color:var(--muted);font-size:.95rem}
+.about h2{margin-bottom:12px}
+.about .story{max-width:40em;color:var(--muted);margin:0 0 40px}
+
+.faq{max-width:46em;margin:0 0 48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:12px 0 0;color:var(--muted)}
+.contact{border:1px solid var(--line);background:var(--bg2);padding:28px 24px;max-width:46em;margin-bottom:40px}
+.contact h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:1.15rem;margin:0 0 8px}
+.contact p{margin:0 0 18px;color:var(--muted)}
+
+.rows{margin:48px 0 40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding:48px 24px;border-bottom:1px solid var(--line);position:relative;isolation:isolate;overflow:hidden}
+.row::before{content:"";position:absolute;inset:-24px;background:var(--img) center/cover no-repeat;filter:blur(12px) brightness(.38);z-index:-2}
+.row::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 22%,transparent 78%,var(--bg));z-index:-1}
+.row:nth-child(even) .row-media{order:-1}
+.row-text{text-align:center;max-width:30em;margin:0 auto}
+.row-text h2{font-size:2.4rem;margin:0 0 14px}
+.row-text p{margin:0 0 26px;color:var(--muted)}
+.row-text .btn{font-size:.8rem;padding:13px 20px}
+.frame{padding:3px;background:var(--text);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.frame .ph{aspect-ratio:16/9;background:#101013 var(--img) center/cover no-repeat}
+.p1{--img:url("assets/p1.jpg")}
+.p2{--img:url("assets/p2.jpg")}
+.p3{--img:url("assets/p3.jpg")}
+.p4{--img:url("assets/p4.jpg")}
+.p5{--img:url("assets/p5.jpg")}
+.p6{--img:url("assets/p6.jpg")}
+@media (max-width:860px){.row{grid-template-columns:1fr;gap:24px;padding:32px 16px}.row-media{order:-1!important}.row-text h2{font-size:1.9rem}}
+
+.btn[hidden]{display:none}
+.detail{text-align:center;padding-bottom:8px}
+.detail .eyebrow{margin-bottom:28px}
+.detail .frame{margin:0 auto 40px;width:100%}
+.detail h1{max-width:none;margin:0 0 22px}
+.detail .lede{margin:0 auto 16px;max-width:38em}
+.detail .btns{justify-content:center;margin-top:40px}
+
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fromRight{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+#view-gallery{animation-name:fadeIn}
+.row .row-media{opacity:0}
+.row:nth-child(odd) .row-media.in{animation:fromRight .85s cubic-bezier(.2,.7,.2,1) both}
+.row:nth-child(even) .row-media.in{animation:fromLeft .85s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.row .row-media{opacity:1}.row .row-media.in{animation:none}}
+main>div[id^="view-"]{animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){main>div[id^="view-"]{animation:none}}
+
+#view-about{position:relative;isolation:isolate;min-height:75vh;--img:url("assets/view-about.jpg")}
+#view-about::before{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat;filter:brightness(.45);z-index:-2}
+#view-about::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,17,.8),rgba(14,14,17,.25) 75%),linear-gradient(var(--bg),transparent 20%,transparent 70%,var(--bg));z-index:-1}
+
+#view-support{position:relative;isolation:isolate;overflow:hidden;min-height:75vh;--img:url("assets/view-support.jpg")}
+#view-support::before{content:"";position:absolute;top:0;bottom:0;right:6%;aspect-ratio:720/1260;background:var(--img) center/100% 100% no-repeat;filter:brightness(.55);z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+#view-support::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,17,.75),transparent 65%),linear-gradient(var(--bg),transparent 15%,transparent 75%,var(--bg));z-index:-1}
+@media (max-width:860px){#view-support::before{right:auto;left:50%;transform:translateX(-50%);filter:brightness(.4)}}
+
+.merch{position:relative;isolation:isolate;overflow:hidden;--img:url("assets/merch.jpg")}
+.merch::before{content:"";position:absolute;inset:0;background:var(--img) center 30%/cover no-repeat;filter:brightness(.42);z-index:-2}
+.merch::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 22%,transparent 78%,var(--bg));z-index:-1}
+
+.news{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.news-head{margin-bottom:32px;max-width:46em}
+.news-head h2{margin:0 0 12px}
+.news-head p{margin:0;color:var(--muted)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ncard{background:var(--bg2);padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.ncard .tag{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:.6rem}
+.ncard h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:1.3rem;line-height:1.2;margin:0}
+.ncard p{margin:0;color:var(--muted);font-size:.95rem}
+.ncard .src{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.6rem}
+.ncard .src a{color:var(--muted);border-bottom:1px solid var(--line);transition:color .15s,border-color .15s}
+.ncard .src a:hover{color:var(--text);border-color:var(--muted)}
+
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
+.news-meta p{margin:0;color:var(--dim);font-size:.62rem}
+.news-meta .btn{font-size:.8rem;padding:11px 18px}
+.news-meta .btn:disabled{opacity:.5;cursor:progress}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:.62rem}
+.foot{text-align:center}
+.socials{display:flex;justify-content:center;gap:14px;margin-bottom:18px}
+.socials a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--muted);transition:color .15s,border-color .15s,background .15s,transform .15s}
+.socials a:hover{color:var(--text);border-color:var(--muted);background:var(--bg2);transform:translateY(-2px)}
+.socials svg{width:19px;height:19px}
+
+@media (max-width:860px){
+  nav ul{gap:18px}
+  .principles{grid-template-columns:1fr}
+  .principle{border-right:0;border-bottom:1px solid var(--line)}
+  .principle:last-child{border-bottom:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(2){border-right:0}
+  .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .hero{min-height:520px}
+}
+@media (max-width:560px){.brand{font-size:.95rem;gap:8px}.brand .logo{height:32px}nav ul{gap:12px}nav a{font-size:.78rem}}
+@media (max-width:480px){.cart span.lbl{display:none}.hero-inner{padding:72px 24px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Warwiki, beranda">
+      <img class="logo" src="assets/logo.png" alt="" width="55" height="44">
+      Warwiki
+    </a>
+    <nav aria-label="Utama">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div id="view-home">
+  <section class="hero" id="hero">
+    <video class="bgvid" id="bgvid" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" src="assets/bg.mp4"></video>
+    <div class="bgfx" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <h1>Team is the greatest <span>weapon.</span></h1>
+      <p class="lede">Nobody makes it alone. The lone wolf fantasy sells gear, but it’s people who get you through: skills spread across a group, and a plan everyone knows. Build your team first, kit comes second.</p>
+    </div>
+    <button class="pause" id="pause" aria-label="Jeda animasi latar" aria-pressed="false">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>
+    </button>
+  </section>
+
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="news-head">
+        <p class="eyebrow mono">// World</p>
+        <h2>War news</h2>
+        <p>Major armed conflicts around the world.</p>
+        <div class="news-meta">
+          <p class="mono" id="news-status">Showing a saved snapshot from 15 December 2026.</p>
+        </div>
+      </div>
+      <div class="news-grid">
+        <article class="ncard">
+          <div class="tag mono"><span>Europe · Ukraine–Russia</span><span>14 Dec</span></div>
+          <h3>Holiday pauses announced as strikes go on</h3>
+          <p>Russia’s Defence Ministry says it will halt fighting for three 48-hour periods over Christmas and New Year, and warns it will respond if Kyiv keeps fighting. Earlier this month, Russian attacks across Ukraine killed at least 24 people, while Moscow said it shot down 852 Ukrainian drones in one night. UK intelligence expects Russia to escalate in 2027.</p>
+          <div class="src mono"><a href="https://www.ksat.com/news/world/2026/12/14/russia-likely-to-escalate-attacks-on-ukraine-and-avoid-war-with-nato-uk-intelligence-says/" target="_blank" rel="noopener noreferrer">AP via KSAT ↗</a><a href="https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack" target="_blank" rel="noopener noreferrer">Al Jazeera ↗</a></div>
+        </article>
+        <article class="ncard">
+          <div class="tag mono"><span>Middle East · Gaza</span><span>14 Dec</span></div>
+          <h3>Ceasefire under strain</h3>
+          <p>A US-brokered truce has been in place since October 2025, but strikes continue. Gaza’s health ministry says more than 1,700 people have been killed since it began, and about 74,000 in the war overall. Israel says rebuilding depends on Hamas disarming, Hamas says Israel must first meet its own commitments, and eight Arab and Islamic countries have urged Israel to honour the deal.</p>
+          <div class="src mono"><a href="https://www.usnews.com/news/world/articles/2026-12-01/israeli-fire-kills-four-in-gaza-despite-deal-to-send-in-foreign-peacekeepers" target="_blank" rel="noopener noreferrer">US News ↗</a><a href="https://news.cgtn.com/news/2026-12-14/Gaza-ceasefire-under-strain-as-Israeli-government-signals-policy-shift-1SRiMi1Zj0c/p.html" target="_blank" rel="noopener noreferrer">CGTN ↗</a></div>
+        </article>
+        <article class="ncard">
+          <div class="tag mono"><span>Middle East · Iran–United States</span><span>14 Dec</span></div>
+          <h3>Talks stalled, blockade in place</h3>
+          <p>The war that began with US-Israeli strikes on Iran in February is in a fragile ceasefire, but talks have stalled despite a memorandum signed in June. A US naval blockade of Iran remains in force. In Washington, the House again passed a war powers resolution, and the president has said he may veto a defence bill that restricts war funding.</p>
+          <div class="src mono"><a href="https://abcnews.com/International/live-updates/iran-live-updates-ball-americas-court-araghchi-amid/?id=138715944" target="_blank" rel="noopener noreferrer">ABC News ↗</a><a href="https://www.justsecurity.org/178661/early-edition-december-14-2026/" target="_blank" rel="noopener noreferrer">Just Security ↗</a><a href="https://en.wikipedia.org/wiki/2026_United_States_naval_blockade_of_Iran" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a></div>
+        </article>
+        <article class="ncard">
+          <div class="tag mono"><span>Middle East · Lebanon</span><span>12 Dec</span></div>
+          <h3>Strikes continue in the south</h3>
+          <p>Anadolu Agency reports that Israel keeps up shelling, strikes and demolitions in southern Lebanon despite an agreement. The fighting reignited on 2 March after Hezbollah fired on Israel following the strikes on Iran. By mid-June, Lebanon’s health ministry counted more than 3,900 deaths and over a million people displaced.</p>
+          <div class="src mono"><a href="https://www.anews.com.tr/middle-east/2026/12/12/israeli-army-launches-renewed-strikes-demolition-operations-in-southern-lebanon" target="_blank" rel="noopener noreferrer">Anadolu ↗</a><a href="https://www.aljazeera.com/amp/news/2026/6/18/israeli-attacks-on-southern-lebanon-kill-three-despite-us-iran-deal" target="_blank" rel="noopener noreferrer">Al Jazeera (June) ↗</a></div>
+        </article>
+        <article class="ncard">
+          <div class="tag mono"><span>Africa · Sudan</span><span>8 Dec</span></div>
+          <h3>Kordofan is the main battleground</h3>
+          <p>The war between the army and the paramilitary Rapid Support Forces is in its fourth year. The RSF controls almost all of Darfur after taking el-Fasher in October 2025, while the army has made gains in North Kordofan. This month, RSF raids in South Kordofan killed 14 civilians and forced thousands to flee.</p>
+          <div class="src mono"><a href="https://aljazeera.com/news/2026/12/8/rsf-raids-in-south-kordofan-kill-14-civilians-force-thousands-to-flee" target="_blank" rel="noopener noreferrer">Al Jazeera ↗</a><a href="https://aljazeera.com/news/2026/10/4/is-the-sudanese-army-gaining-momentum-against-the-rsf" target="_blank" rel="noopener noreferrer">Al Jazeera (Oct) ↗</a></div>
+        </article>
+        <article class="ncard">
+          <div class="tag mono"><span>Africa · DR Congo</span><span>11 Dec</span></div>
+          <h3>New rebel offensive in the east</h3>
+          <p>A year after the US-brokered Washington Accords, fighting goes on. The FRN rebel coalition, formed in October by former president Joseph Kabila and including the Rwanda-backed M23, has seized towns in South Kivu and threatens the city of Uvira. Major powers urged it to halt, and Human Rights Watch warned of risks to civilians.</p>
+          <div class="src mono"><a href="https://www.hrw.org/news/2026/12/11/new-fighting-in-dr-congo-renews-concerns-for-protection-of-civilians" target="_blank" rel="noopener noreferrer">Human Rights Watch ↗</a><a href="https://english.ahram.org.eg/News/585173.aspx" target="_blank" rel="noopener noreferrer">AFP via Ahram ↗</a><a href="https://mymotherlode.com/news/africa/11356190/rebel-leader-kabila-accuses-congo-of-attacks-on-rebels-following-clashes.html/amp" target="_blank" rel="noopener noreferrer">AP ↗</a></div>
+        </article>
+        <article class="ncard">
+          <div class="tag mono"><span>Asia · Myanmar</span><span>5 Dec</span></div>
+          <h3>Military presses offensives on several fronts</h3>
+          <p>Reuters reports the military is striking Myanmar’s central heartland to crush resistance, with heavy fighting also reported in Rakhine, Chin and Kachin. Resistance groups in southern Chin State say they have held back offensives and inflicted large losses, claims that are not independently verified.</p>
+          <div class="src mono"><a href="https://kathmandupost.com/world/2026/12/01/myanmar-military-strikes-central-heartland-to-crush-resistance" target="_blank" rel="noopener noreferrer">Reuters via Kathmandu Post ↗</a><a href="https://dmediag.com/news/rrlhm.html" target="_blank" rel="noopener noreferrer">DMG ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="merch" id="merch">
+    <div class="wrap">
+      <h2>Objective</h2>
+      <p class="objective">Our objective is simple: help capable people get ready for hard days, together.</p>
+      <p class="objective">We share practical skills, honest advice, and lessons from training, so every member of the team can contribute and no one has to face a problem alone.</p>
+    </div>
+  </section>
+  </div>
+
+  <div id="view-about" hidden>
+    <section class="about">
+      <div class="wrap">
+        <p class="eyebrow mono">// About</p>
+        <h1>Prepared people, not lone wolves.</h1>
+        <p class="lede">Dirty Civilian is a small team in Tennessee made up of civilians, law enforcement, and military veterans. We share what we’ve learned about preparing for hard days, and we sell only the gear we’ve used ourselves.</p>
+
+        <h2>Our story</h2>
+        <p class="story">The team started with a few friends training together on weekends. Each had a different background, and each filled gaps the others had. Those sessions became the films, the guides, and the kit list you see here.</p>
+
+        <div class="btns">
+          <a class="btn primary" href="#home">Back to home <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-gallery" hidden>
+    <section class="about">
+      <div class="wrap">
+        <p class="eyebrow mono">// Gallery</p>
+        <h1>Moments from the field.</h1>
+        <p class="lede">A look at training days, trips, and the people behind the work.</p>
+
+        <div class="rows">
+          <article class="row p1">
+            <div class="row-text"><h2>Range day</h2><p>Time on the range builds safe habits and steady hands, one controlled session at a time.</p><a class="btn primary" href="#photo-1">View photo <span aria-hidden="true">↗</span></a></div>
+            <div class="row-media"><div class="frame"><div class="ph" role="img" aria-label="Siluet anggota tim membidik di senja hari"></div></div></div>
+          </article>
+          <article class="row p2">
+            <div class="row-text"><h2>Team briefing</h2><p>Every outing starts with a plan everyone knows. A short brief keeps roles clear and the team moving as one.</p><a class="btn primary" href="#photo-2">View photo <span aria-hidden="true">↗</span></a></div>
+            <div class="row-media"><div class="frame"><div class="ph" role="img" aria-label="Tim berdiri di bawah langit penuh bintang"></div></div></div>
+          </article>
+          <article class="row p3">
+            <div class="row-text"><h2>Night navigation</h2><p>Low light and no screens. A map, a compass, and the discipline to trust both.</p><a class="btn primary" href="#photo-3">View photo <span aria-hidden="true">↗</span></a></div>
+            <div class="row-media"><div class="frame"><div class="ph" role="img" aria-label="Pendaki dengan tongkat dan kacamata malam"></div></div></div>
+          </article>
+          <article class="row p4">
+            <div class="row-text"><h2>Night drills</h2><p>Low light changes everything. We train after dark so the team stays calm and in sync when conditions get hard.</p><a class="btn primary" href="#photo-4">View photo <span aria-hidden="true">↗</span></a></div>
+            <div class="row-media"><div class="frame"><div class="ph" role="img" aria-label="Latihan malam di bawah bintang"></div></div></div>
+          </article>
+          <article class="row p5">
+            <div class="row-text"><h2>Trail recon</h2><p>Scouting routes ahead of time so the team knows the terrain before it matters.</p><a class="btn primary" href="#photo-5">View photo <span aria-hidden="true">↗</span></a></div>
+            <div class="row-media"><div class="frame"><div class="ph" role="img" aria-label="Tim berjalan di punggung bukit saat senja"></div></div></div>
+          </article>
+          <article class="row p6">
+            <div class="row-text"><h2>Airborne</h2><p>Training at altitude, from the cabin door to the ground, built on preparation and trust in the team.</p><a class="btn primary" href="#photo-6">View photo <span aria-hidden="true">↗</span></a></div>
+            <div class="row-media"><div class="frame"><div class="ph" role="img" aria-label="Lompatan dari helikopter di atas pegunungan bersalju"></div></div></div>
+          </article>
+        </div>
+
+        <div class="btns">
+          <a class="btn ghost" href="#home">Back to home <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-photo" hidden>
+    <section class="about">
+      <div class="wrap">
+        <div class="detail">
+          <p class="eyebrow mono">// Gallery</p>
+          <div class="frame" id="ph-frame"><div class="ph" id="ph-img" role="img" aria-label=""></div></div>
+          <h1 id="ph-title"></h1>
+          <p class="lede" id="ph-text1"></p>
+          <p class="lede" id="ph-text2"></p>
+          <div class="btns">
+            <a class="btn ghost" id="ph-prev" href="#gallery"><span aria-hidden="true">←</span> Previous</a>
+            <a class="btn primary" id="ph-all" href="#gallery">All photos</a>
+            <a class="btn ghost" id="ph-next" href="#gallery">Next <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-support" hidden>
+    <section class="about">
+      <div class="wrap">
+        <p class="eyebrow mono">// Support</p>
+        <h1>Help us keep building.</h1>
+        <p class="lede">Everything we make is paid for by people who use it. There are a few ways to back the team, and a few answers below if you need help with an order.</p>
+
+        <h2>Common questions</h2>
+        <div class="faq">
+          <details><summary>How do I track my order?</summary><p>You’ll get a tracking link by email as soon as your order ships. If it hasn’t arrived, contact us with your order number.</p></details>
+          <details><summary>Can I return or exchange an item?</summary><p>If the size or fit is wrong, contact us and we’ll sort out an exchange. Include your order number and a photo of the item.</p></details>
+          <details><summary>Do you test everything you sell?</summary><p>Yes. We only sell gear that the team has used in the field.</p></details>
+        </div>
+
+        <div class="contact">
+          <h3>Still need help?</h3>
+          <p>Send us a message and we’ll reply as soon as we can.</p>
+          <a class="btn primary" href="mailto:warwiki018@gmail.com">Email support <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="btns">
+          <a class="btn ghost" href="#home">Back to home <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="socials">
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <div class="mono">© warwiki</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hero=document.getElementById('hero'),btn=document.getElementById('pause');
+  btn.addEventListener('click',function(){
+    var p=hero.classList.toggle('paused');var v=document.getElementById('bgvid');if(v){if(p)v.pause();else{var r=v.play();if(r&&r.catch)r.catch(function(){});}}
+    btn.setAttribute('aria-pressed',p?'true':'false');
+    btn.setAttribute('aria-label',p?'Putar animasi latar':'Jeda animasi latar');
+    btn.innerHTML=p
+      ?'<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>'
+      :'<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>';
+  });
+})();
+</script>
+<script>
+(function(){
+  var names=['about','gallery','support','photo'],home=document.getElementById('view-home'),views={},links={};
+  names.forEach(function(n){views[n]=document.getElementById('view-'+n);links[n]=document.querySelector('nav a[href="#'+n+'"]');});
+  links.photo=links.gallery;
+  var photos=[
+    {t:"Range day",w:1000,h:667,alt:"Siluet anggota tim membidik di senja hari",a:"Range days are where the basics get built. Fundamentals come first: safe handling, clear communication, and steady habits repeated until they feel natural.",b:"Every session ends with a debrief, so what worked and what didn’t is shared with the whole team."},
+    {t:"Team briefing",w:700,h:407,alt:"Tim berdiri di bawah langit penuh bintang",a:"Every outing starts with the team gathered together. Before anyone moves, roles are set, routes are reviewed, and everyone knows the plan.",b:"A good brief takes minutes and saves hours. It is the simplest way to keep a group moving as one."},
+    {t:"Night navigation",w:1000,h:667,alt:"Pendaki dengan tongkat dan kacamata malam",a:"Walking at night strips away the easy cues. This is where map reading, compass work, and pacing matter most.",b:"Low light teaches patience. You learn to trust your preparation and to check it often."},
+    {t:"Night drills",w:720,h:446,alt:"Latihan malam di bawah bintang",a:"Conditions get harder after dark, so that’s when we train. Working in low light builds calm, timing, and trust between teammates.",b:"The sky out there is quiet, and the lessons stay with us long after the session ends."},
+    {t:"Trail recon",w:640,h:273,alt:"Tim berjalan di punggung bukit saat senja",a:"Before the team commits, someone scouts. Reading terrain, picking routes, and spotting problems early keeps everyone safer.",b:"The best trails are the ones we’ve already walked in our heads."},
+    {t:"Airborne",w:960,h:640,alt:"Lompatan dari helikopter di atas pegunungan bersalju",a:"Training at altitude means preparing long before the moment arrives. Checks, communication, and trust in the team do most of the work.",b:"From the cabin door to the ground, every step is rehearsed so that it can be done calmly."}
+  ];
+  function renderPhoto(n){
+    var d=photos[n-1];if(!d)return;
+    var f=document.getElementById('ph-frame'),i=document.getElementById('ph-img');
+    f.className='frame p'+n;f.style.maxWidth=d.w+'px';
+    i.style.aspectRatio=d.w+'/'+d.h;i.setAttribute('aria-label',d.alt);
+    document.getElementById('ph-title').textContent=d.t;
+    document.getElementById('ph-text1').textContent=d.a;
+    document.getElementById('ph-text2').textContent=d.b;
+    document.getElementById('ph-prev').href='#photo-'+(n===1?6:n-1);
+    var nx=document.getElementById('ph-next'),all=document.getElementById('ph-all'),last=n===6;
+    nx.href=last?'#gallery':'#photo-'+(n+1);
+    nx.className=last?'btn primary':'btn ghost';
+    nx.innerHTML=last?'Gallery <span aria-hidden="true">\u2192</span>':'Next <span aria-hidden="true">\u2192</span>';
+    all.hidden=last;
+  }
+  var mediaEls=[].slice.call(document.querySelectorAll('.row-media'));
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2}):null;
+  function armRows(){mediaEls.forEach(function(m){m.classList.remove('in');if(io)io.observe(m);else m.classList.add('in');});}
+  function route(first){
+    var h=location.hash.slice(1),cur=(names.indexOf(h)>-1&&h!=='photo')?h:(/^photo-[1-6]$/.test(h)?'photo':'');
+    home.hidden=!!cur;
+    if(cur==='photo')renderPhoto(+h.slice(6));
+    names.forEach(function(n){views[n].hidden=n!==cur;if(links[n]){if(n===cur)links[n].setAttribute('aria-current','page');else links[n].removeAttribute('aria-current');}});
+    var vw=cur?views[cur]:home;vw.style.animation='none';void vw.offsetWidth;vw.style.animation='';
+    if(cur==='gallery')armRows();
+    var el=!cur&&h?document.getElementById(h):null;
+    if(el)el.scrollIntoView();else if(!first||cur)window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){route(false)});
+  route(true);
+})();
+</script>
+<script>if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('pause').click();}</script>
+<script>
+(function(){
+  var grid=document.querySelector('.news-grid'),status=document.getElementById('news-status');
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function clip(v,n){return typeof v==='string'?v.slice(0,n):'';}
+  function valid(i){return i&&typeof i==='object'&&clip(i.title,1)&&clip(i.source,1)&&/^https:\/\//.test(clip(i.url,600));}
+  function fmt(iso,withTime){
+    var d=new Date(iso);if(isNaN(d))return '';
+    var o={day:'numeric',month:'short'};if(withTime){o.year='numeric';o.hour='2-digit';o.minute='2-digit';}
+    return d.toLocaleString('en-GB',o);
+  }
+  fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!Array.isArray(d.items))return;
+    var items=d.items.filter(valid).slice(0,12);
+    if(items.length<3)return;
+    grid.textContent='';
+    var names=[];
+    items.forEach(function(it){
+      var c=el('article','ncard'),tag=el('div','tag mono');
+      tag.appendChild(el('span',null,clip(it.region,24)+' \u00b7 '+clip(it.source,40)));
+      tag.appendChild(el('span',null,fmt(it.date,false)));
+      c.appendChild(tag);c.appendChild(el('h3',null,clip(it.title,200)));
+      var src=el('div','src mono'),a=el('a',null,'Read at '+clip(it.source,40)+' \u2197');
+      a.href=it.url;a.target='_blank';a.rel='noopener noreferrer';src.appendChild(a);c.appendChild(src);grid.appendChild(c);
+      if(names.indexOf(it.source)<0)names.push(clip(it.source,40));
+    });
+    status.textContent='Headlines from '+names.join(', ')+'. Updated '+fmt(d.generatedAt,true)+'.';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
